@@ -14,3 +14,458 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * @summary List all launch phases
+ */
+export const ListPhasesResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  description: zod.string().nullish(),
+  orderIndex: zod.number(),
+  startDate: zod.coerce.date().nullish(),
+  endDate: zod.coerce.date().nullish(),
+  status: zod.enum(["planned", "active", "completed"]),
+  createdAt: zod.coerce.date(),
+});
+export const ListPhasesResponse = zod.array(ListPhasesResponseItem);
+
+/**
+ * @summary Create a new phase
+ */
+export const CreatePhaseBody = zod.object({
+  name: zod.string(),
+  description: zod.string().nullish(),
+  orderIndex: zod.number(),
+  startDate: zod.coerce.date().nullish(),
+  endDate: zod.coerce.date().nullish(),
+  status: zod.enum(["planned", "active", "completed"]).optional(),
+});
+
+/**
+ * @summary Get a phase by ID
+ */
+export const GetPhaseParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetPhaseResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  description: zod.string().nullish(),
+  orderIndex: zod.number(),
+  startDate: zod.coerce.date().nullish(),
+  endDate: zod.coerce.date().nullish(),
+  status: zod.enum(["planned", "active", "completed"]),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Update a phase
+ */
+export const UpdatePhaseParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdatePhaseBody = zod.object({
+  name: zod.string().optional(),
+  description: zod.string().nullish(),
+  orderIndex: zod.number().optional(),
+  startDate: zod.coerce.date().nullish(),
+  endDate: zod.coerce.date().nullish(),
+  status: zod.enum(["planned", "active", "completed"]).optional(),
+});
+
+export const UpdatePhaseResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  description: zod.string().nullish(),
+  orderIndex: zod.number(),
+  startDate: zod.coerce.date().nullish(),
+  endDate: zod.coerce.date().nullish(),
+  status: zod.enum(["planned", "active", "completed"]),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Delete a phase
+ */
+export const DeletePhaseParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
+ * @summary List all locations
+ */
+export const ListLocationsQueryParams = zod.object({
+  phaseId: zod.coerce.number().optional(),
+  status: zod
+    .enum(["pending", "in_progress", "completed", "on_hold"])
+    .optional(),
+});
+
+export const ListLocationsResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  address: zod.string().nullish(),
+  city: zod.string().nullish(),
+  country: zod.string().nullish(),
+  phaseId: zod.number(),
+  status: zod.enum(["pending", "in_progress", "completed", "on_hold"]),
+  goLiveDate: zod.coerce.date().nullish(),
+  notes: zod.string().nullish(),
+  createdAt: zod.coerce.date(),
+});
+export const ListLocationsResponse = zod.array(ListLocationsResponseItem);
+
+/**
+ * @summary Create a new location
+ */
+export const CreateLocationBody = zod.object({
+  name: zod.string(),
+  address: zod.string().nullish(),
+  city: zod.string().nullish(),
+  country: zod.string().nullish(),
+  phaseId: zod.number(),
+  status: zod
+    .enum(["pending", "in_progress", "completed", "on_hold"])
+    .optional(),
+  goLiveDate: zod.coerce.date().nullish(),
+  notes: zod.string().nullish(),
+});
+
+/**
+ * @summary Get a location by ID
+ */
+export const GetLocationParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetLocationResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  address: zod.string().nullish(),
+  city: zod.string().nullish(),
+  country: zod.string().nullish(),
+  phaseId: zod.number(),
+  status: zod.enum(["pending", "in_progress", "completed", "on_hold"]),
+  goLiveDate: zod.coerce.date().nullish(),
+  notes: zod.string().nullish(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Update a location
+ */
+export const UpdateLocationParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateLocationBody = zod.object({
+  name: zod.string().optional(),
+  address: zod.string().nullish(),
+  city: zod.string().nullish(),
+  country: zod.string().nullish(),
+  phaseId: zod.number().optional(),
+  status: zod
+    .enum(["pending", "in_progress", "completed", "on_hold"])
+    .optional(),
+  goLiveDate: zod.coerce.date().nullish(),
+  notes: zod.string().nullish(),
+});
+
+export const UpdateLocationResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  address: zod.string().nullish(),
+  city: zod.string().nullish(),
+  country: zod.string().nullish(),
+  phaseId: zod.number(),
+  status: zod.enum(["pending", "in_progress", "completed", "on_hold"]),
+  goLiveDate: zod.coerce.date().nullish(),
+  notes: zod.string().nullish(),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Delete a location
+ */
+export const DeleteLocationParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
+ * @summary List all tasks
+ */
+export const ListTasksQueryParams = zod.object({
+  locationId: zod.coerce.number().optional(),
+  phaseId: zod.coerce.number().optional(),
+  status: zod.enum(["todo", "in_progress", "done", "blocked"]).optional(),
+  assigneeId: zod.coerce.number().optional(),
+});
+
+export const ListTasksResponseItem = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  description: zod.string().nullish(),
+  status: zod.enum(["todo", "in_progress", "done", "blocked"]),
+  priority: zod.enum(["low", "medium", "high", "critical"]),
+  locationId: zod.number().nullish(),
+  phaseId: zod.number(),
+  assigneeId: zod.number().nullish(),
+  dueDate: zod.coerce.date().nullish(),
+  category: zod.enum([
+    "hardware",
+    "software",
+    "training",
+    "data_migration",
+    "testing",
+    "go_live",
+  ]),
+  createdAt: zod.coerce.date(),
+});
+export const ListTasksResponse = zod.array(ListTasksResponseItem);
+
+/**
+ * @summary Create a new task
+ */
+export const CreateTaskBody = zod.object({
+  title: zod.string(),
+  description: zod.string().nullish(),
+  status: zod.enum(["todo", "in_progress", "done", "blocked"]).optional(),
+  priority: zod.enum(["low", "medium", "high", "critical"]).optional(),
+  locationId: zod.number().nullish(),
+  phaseId: zod.number(),
+  assigneeId: zod.number().nullish(),
+  dueDate: zod.coerce.date().nullish(),
+  category: zod.enum([
+    "hardware",
+    "software",
+    "training",
+    "data_migration",
+    "testing",
+    "go_live",
+  ]),
+});
+
+/**
+ * @summary Get a task by ID
+ */
+export const GetTaskParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetTaskResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  description: zod.string().nullish(),
+  status: zod.enum(["todo", "in_progress", "done", "blocked"]),
+  priority: zod.enum(["low", "medium", "high", "critical"]),
+  locationId: zod.number().nullish(),
+  phaseId: zod.number(),
+  assigneeId: zod.number().nullish(),
+  dueDate: zod.coerce.date().nullish(),
+  category: zod.enum([
+    "hardware",
+    "software",
+    "training",
+    "data_migration",
+    "testing",
+    "go_live",
+  ]),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Update a task
+ */
+export const UpdateTaskParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateTaskBody = zod.object({
+  title: zod.string().optional(),
+  description: zod.string().nullish(),
+  status: zod.enum(["todo", "in_progress", "done", "blocked"]).optional(),
+  priority: zod.enum(["low", "medium", "high", "critical"]).optional(),
+  locationId: zod.number().nullish(),
+  phaseId: zod.number().optional(),
+  assigneeId: zod.number().nullish(),
+  dueDate: zod.coerce.date().nullish(),
+  category: zod
+    .enum([
+      "hardware",
+      "software",
+      "training",
+      "data_migration",
+      "testing",
+      "go_live",
+    ])
+    .optional(),
+});
+
+export const UpdateTaskResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  description: zod.string().nullish(),
+  status: zod.enum(["todo", "in_progress", "done", "blocked"]),
+  priority: zod.enum(["low", "medium", "high", "critical"]),
+  locationId: zod.number().nullish(),
+  phaseId: zod.number(),
+  assigneeId: zod.number().nullish(),
+  dueDate: zod.coerce.date().nullish(),
+  category: zod.enum([
+    "hardware",
+    "software",
+    "training",
+    "data_migration",
+    "testing",
+    "go_live",
+  ]),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Delete a task
+ */
+export const DeleteTaskParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
+ * @summary List all team members
+ */
+export const ListTeamMembersResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  email: zod.string(),
+  role: zod.enum([
+    "project_manager",
+    "implementer",
+    "trainer",
+    "support",
+    "admin",
+  ]),
+  createdAt: zod.coerce.date(),
+});
+export const ListTeamMembersResponse = zod.array(ListTeamMembersResponseItem);
+
+/**
+ * @summary Create a team member
+ */
+export const CreateTeamMemberBody = zod.object({
+  name: zod.string(),
+  email: zod.string(),
+  role: zod.enum([
+    "project_manager",
+    "implementer",
+    "trainer",
+    "support",
+    "admin",
+  ]),
+});
+
+/**
+ * @summary Update a team member
+ */
+export const UpdateTeamMemberParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateTeamMemberBody = zod.object({
+  name: zod.string().optional(),
+  email: zod.string().optional(),
+  role: zod
+    .enum(["project_manager", "implementer", "trainer", "support", "admin"])
+    .optional(),
+});
+
+export const UpdateTeamMemberResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  email: zod.string(),
+  role: zod.enum([
+    "project_manager",
+    "implementer",
+    "trainer",
+    "support",
+    "admin",
+  ]),
+  createdAt: zod.coerce.date(),
+});
+
+/**
+ * @summary Delete a team member
+ */
+export const DeleteTeamMemberParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
+ * @summary Get dashboard summary with rollout stats
+ */
+export const GetDashboardSummaryResponse = zod.object({
+  totalPhases: zod.number(),
+  activePhases: zod.number(),
+  totalLocations: zod.number(),
+  completedLocations: zod.number(),
+  inProgressLocations: zod.number(),
+  totalTasks: zod.number(),
+  completedTasks: zod.number(),
+  blockedTasks: zod.number(),
+  overallProgress: zod.number(),
+  teamSize: zod.number(),
+});
+
+/**
+ * @summary Get progress breakdown by phase
+ */
+export const GetPhaseProgressResponseItem = zod.object({
+  phaseId: zod.number(),
+  phaseName: zod.string(),
+  totalLocations: zod.number(),
+  completedLocations: zod.number(),
+  totalTasks: zod.number(),
+  completedTasks: zod.number(),
+  progress: zod.number(),
+});
+export const GetPhaseProgressResponse = zod.array(GetPhaseProgressResponseItem);
+
+/**
+ * @summary Get recent activity feed
+ */
+export const getRecentActivityQueryLimitDefault = 10;
+
+export const GetRecentActivityQueryParams = zod.object({
+  limit: zod.coerce.number().default(getRecentActivityQueryLimitDefault),
+});
+
+export const GetRecentActivityResponseItem = zod.object({
+  id: zod.number(),
+  type: zod.enum([
+    "task_completed",
+    "location_started",
+    "location_completed",
+    "phase_started",
+    "phase_completed",
+    "task_created",
+    "task_blocked",
+  ]),
+  description: zod.string(),
+  entityName: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+export const GetRecentActivityResponse = zod.array(
+  GetRecentActivityResponseItem,
+);
+
+/**
+ * @summary Get location counts grouped by status
+ */
+export const GetLocationStatusBreakdownResponseItem = zod.object({
+  status: zod.string(),
+  count: zod.number(),
+});
+export const GetLocationStatusBreakdownResponse = zod.array(
+  GetLocationStatusBreakdownResponseItem,
+);

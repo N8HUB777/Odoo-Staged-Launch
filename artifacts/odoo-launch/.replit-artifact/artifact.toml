@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Odoo POS Staged Launch"
+version = "1.0.0"
+id = "artifacts/odoo-launch"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23128
+
+[services.development]
+run = "pnpm --filter @workspace/odoo-launch run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/odoo-launch", "run", "build" ]
+publicDir = "artifacts/odoo-launch/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23128"
+BASE_PATH = "/"

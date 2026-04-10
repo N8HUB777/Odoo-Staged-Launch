@@ -8,3 +8,392 @@
 export interface HealthStatus {
   status: string;
 }
+
+export type PhaseStatus = (typeof PhaseStatus)[keyof typeof PhaseStatus];
+
+export const PhaseStatus = {
+  planned: "planned",
+  active: "active",
+  completed: "completed",
+} as const;
+
+export interface Phase {
+  id: number;
+  name: string;
+  description?: string | null;
+  orderIndex: number;
+  startDate?: string | null;
+  endDate?: string | null;
+  status: PhaseStatus;
+  createdAt: string;
+}
+
+export type CreatePhaseBodyStatus =
+  (typeof CreatePhaseBodyStatus)[keyof typeof CreatePhaseBodyStatus];
+
+export const CreatePhaseBodyStatus = {
+  planned: "planned",
+  active: "active",
+  completed: "completed",
+} as const;
+
+export interface CreatePhaseBody {
+  name: string;
+  description?: string | null;
+  orderIndex: number;
+  startDate?: string | null;
+  endDate?: string | null;
+  status?: CreatePhaseBodyStatus;
+}
+
+export type UpdatePhaseBodyStatus =
+  (typeof UpdatePhaseBodyStatus)[keyof typeof UpdatePhaseBodyStatus];
+
+export const UpdatePhaseBodyStatus = {
+  planned: "planned",
+  active: "active",
+  completed: "completed",
+} as const;
+
+export interface UpdatePhaseBody {
+  name?: string;
+  description?: string | null;
+  orderIndex?: number;
+  startDate?: string | null;
+  endDate?: string | null;
+  status?: UpdatePhaseBodyStatus;
+}
+
+export type LocationStatus =
+  (typeof LocationStatus)[keyof typeof LocationStatus];
+
+export const LocationStatus = {
+  pending: "pending",
+  in_progress: "in_progress",
+  completed: "completed",
+  on_hold: "on_hold",
+} as const;
+
+export interface Location {
+  id: number;
+  name: string;
+  address?: string | null;
+  city?: string | null;
+  country?: string | null;
+  phaseId: number;
+  status: LocationStatus;
+  goLiveDate?: string | null;
+  notes?: string | null;
+  createdAt: string;
+}
+
+export type CreateLocationBodyStatus =
+  (typeof CreateLocationBodyStatus)[keyof typeof CreateLocationBodyStatus];
+
+export const CreateLocationBodyStatus = {
+  pending: "pending",
+  in_progress: "in_progress",
+  completed: "completed",
+  on_hold: "on_hold",
+} as const;
+
+export interface CreateLocationBody {
+  name: string;
+  address?: string | null;
+  city?: string | null;
+  country?: string | null;
+  phaseId: number;
+  status?: CreateLocationBodyStatus;
+  goLiveDate?: string | null;
+  notes?: string | null;
+}
+
+export type UpdateLocationBodyStatus =
+  (typeof UpdateLocationBodyStatus)[keyof typeof UpdateLocationBodyStatus];
+
+export const UpdateLocationBodyStatus = {
+  pending: "pending",
+  in_progress: "in_progress",
+  completed: "completed",
+  on_hold: "on_hold",
+} as const;
+
+export interface UpdateLocationBody {
+  name?: string;
+  address?: string | null;
+  city?: string | null;
+  country?: string | null;
+  phaseId?: number;
+  status?: UpdateLocationBodyStatus;
+  goLiveDate?: string | null;
+  notes?: string | null;
+}
+
+export type TaskStatus = (typeof TaskStatus)[keyof typeof TaskStatus];
+
+export const TaskStatus = {
+  todo: "todo",
+  in_progress: "in_progress",
+  done: "done",
+  blocked: "blocked",
+} as const;
+
+export type TaskPriority = (typeof TaskPriority)[keyof typeof TaskPriority];
+
+export const TaskPriority = {
+  low: "low",
+  medium: "medium",
+  high: "high",
+  critical: "critical",
+} as const;
+
+export type TaskCategory = (typeof TaskCategory)[keyof typeof TaskCategory];
+
+export const TaskCategory = {
+  hardware: "hardware",
+  software: "software",
+  training: "training",
+  data_migration: "data_migration",
+  testing: "testing",
+  go_live: "go_live",
+} as const;
+
+export interface Task {
+  id: number;
+  title: string;
+  description?: string | null;
+  status: TaskStatus;
+  priority: TaskPriority;
+  locationId?: number | null;
+  phaseId: number;
+  assigneeId?: number | null;
+  dueDate?: string | null;
+  category: TaskCategory;
+  createdAt: string;
+}
+
+export type CreateTaskBodyStatus =
+  (typeof CreateTaskBodyStatus)[keyof typeof CreateTaskBodyStatus];
+
+export const CreateTaskBodyStatus = {
+  todo: "todo",
+  in_progress: "in_progress",
+  done: "done",
+  blocked: "blocked",
+} as const;
+
+export type CreateTaskBodyPriority =
+  (typeof CreateTaskBodyPriority)[keyof typeof CreateTaskBodyPriority];
+
+export const CreateTaskBodyPriority = {
+  low: "low",
+  medium: "medium",
+  high: "high",
+  critical: "critical",
+} as const;
+
+export type CreateTaskBodyCategory =
+  (typeof CreateTaskBodyCategory)[keyof typeof CreateTaskBodyCategory];
+
+export const CreateTaskBodyCategory = {
+  hardware: "hardware",
+  software: "software",
+  training: "training",
+  data_migration: "data_migration",
+  testing: "testing",
+  go_live: "go_live",
+} as const;
+
+export interface CreateTaskBody {
+  title: string;
+  description?: string | null;
+  status?: CreateTaskBodyStatus;
+  priority?: CreateTaskBodyPriority;
+  locationId?: number | null;
+  phaseId: number;
+  assigneeId?: number | null;
+  dueDate?: string | null;
+  category: CreateTaskBodyCategory;
+}
+
+export type UpdateTaskBodyStatus =
+  (typeof UpdateTaskBodyStatus)[keyof typeof UpdateTaskBodyStatus];
+
+export const UpdateTaskBodyStatus = {
+  todo: "todo",
+  in_progress: "in_progress",
+  done: "done",
+  blocked: "blocked",
+} as const;
+
+export type UpdateTaskBodyPriority =
+  (typeof UpdateTaskBodyPriority)[keyof typeof UpdateTaskBodyPriority];
+
+export const UpdateTaskBodyPriority = {
+  low: "low",
+  medium: "medium",
+  high: "high",
+  critical: "critical",
+} as const;
+
+export type UpdateTaskBodyCategory =
+  (typeof UpdateTaskBodyCategory)[keyof typeof UpdateTaskBodyCategory];
+
+export const UpdateTaskBodyCategory = {
+  hardware: "hardware",
+  software: "software",
+  training: "training",
+  data_migration: "data_migration",
+  testing: "testing",
+  go_live: "go_live",
+} as const;
+
+export interface UpdateTaskBody {
+  title?: string;
+  description?: string | null;
+  status?: UpdateTaskBodyStatus;
+  priority?: UpdateTaskBodyPriority;
+  locationId?: number | null;
+  phaseId?: number;
+  assigneeId?: number | null;
+  dueDate?: string | null;
+  category?: UpdateTaskBodyCategory;
+}
+
+export type TeamMemberRole =
+  (typeof TeamMemberRole)[keyof typeof TeamMemberRole];
+
+export const TeamMemberRole = {
+  project_manager: "project_manager",
+  implementer: "implementer",
+  trainer: "trainer",
+  support: "support",
+  admin: "admin",
+} as const;
+
+export interface TeamMember {
+  id: number;
+  name: string;
+  email: string;
+  role: TeamMemberRole;
+  createdAt: string;
+}
+
+export type CreateTeamMemberBodyRole =
+  (typeof CreateTeamMemberBodyRole)[keyof typeof CreateTeamMemberBodyRole];
+
+export const CreateTeamMemberBodyRole = {
+  project_manager: "project_manager",
+  implementer: "implementer",
+  trainer: "trainer",
+  support: "support",
+  admin: "admin",
+} as const;
+
+export interface CreateTeamMemberBody {
+  name: string;
+  email: string;
+  role: CreateTeamMemberBodyRole;
+}
+
+export type UpdateTeamMemberBodyRole =
+  (typeof UpdateTeamMemberBodyRole)[keyof typeof UpdateTeamMemberBodyRole];
+
+export const UpdateTeamMemberBodyRole = {
+  project_manager: "project_manager",
+  implementer: "implementer",
+  trainer: "trainer",
+  support: "support",
+  admin: "admin",
+} as const;
+
+export interface UpdateTeamMemberBody {
+  name?: string;
+  email?: string;
+  role?: UpdateTeamMemberBodyRole;
+}
+
+export interface DashboardSummary {
+  totalPhases: number;
+  activePhases: number;
+  totalLocations: number;
+  completedLocations: number;
+  inProgressLocations: number;
+  totalTasks: number;
+  completedTasks: number;
+  blockedTasks: number;
+  overallProgress: number;
+  teamSize: number;
+}
+
+export interface PhaseProgress {
+  phaseId: number;
+  phaseName: string;
+  totalLocations: number;
+  completedLocations: number;
+  totalTasks: number;
+  completedTasks: number;
+  progress: number;
+}
+
+export type ActivityItemType =
+  (typeof ActivityItemType)[keyof typeof ActivityItemType];
+
+export const ActivityItemType = {
+  task_completed: "task_completed",
+  location_started: "location_started",
+  location_completed: "location_completed",
+  phase_started: "phase_started",
+  phase_completed: "phase_completed",
+  task_created: "task_created",
+  task_blocked: "task_blocked",
+} as const;
+
+export interface ActivityItem {
+  id: number;
+  type: ActivityItemType;
+  description: string;
+  entityName: string;
+  createdAt: string;
+}
+
+export interface StatusBreakdown {
+  status: string;
+  count: number;
+}
+
+export type ListLocationsParams = {
+  phaseId?: number;
+  status?: ListLocationsStatus;
+};
+
+export type ListLocationsStatus =
+  (typeof ListLocationsStatus)[keyof typeof ListLocationsStatus];
+
+export const ListLocationsStatus = {
+  pending: "pending",
+  in_progress: "in_progress",
+  completed: "completed",
+  on_hold: "on_hold",
+} as const;
+
+export type ListTasksParams = {
+  locationId?: number;
+  phaseId?: number;
+  status?: ListTasksStatus;
+  assigneeId?: number;
+};
+
+export type ListTasksStatus =
+  (typeof ListTasksStatus)[keyof typeof ListTasksStatus];
+
+export const ListTasksStatus = {
+  todo: "todo",
+  in_progress: "in_progress",
+  done: "done",
+  blocked: "blocked",
+} as const;
+
+export type GetRecentActivityParams = {
+  limit?: number;
+};
