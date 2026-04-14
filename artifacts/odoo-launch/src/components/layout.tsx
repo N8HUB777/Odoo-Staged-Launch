@@ -1,19 +1,22 @@
 import { Link, useLocation } from "wouter";
+import { useUser, useClerk } from "@clerk/react";
 import { 
   LayoutDashboard, 
   Layers, 
   MapPin, 
   CheckSquare, 
   Users,
-  Settings,
-  Rocket
+  Rocket,
+  LogOut
 } from "lucide-react";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
+  const { user } = useUser();
+  const { signOut } = useClerk();
 
   const navItems = [
-    { href: "/", label: "Mission Control", icon: LayoutDashboard },
+    { href: "/dashboard", label: "Mission Control", icon: LayoutDashboard },
     { href: "/phases", label: "Phases", icon: Layers },
     { href: "/locations", label: "Locations", icon: MapPin },
     { href: "/tasks", label: "Tasks", icon: CheckSquare },
@@ -51,6 +54,28 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             );
           })}
         </nav>
+        <div className="border-t border-border/50 p-4">
+          <div className="flex items-center gap-3 mb-3 px-1">
+            <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center text-primary text-sm font-semibold">
+              {user?.firstName?.[0] ?? user?.emailAddresses?.[0]?.emailAddress?.[0]?.toUpperCase() ?? "U"}
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-medium text-sidebar-foreground truncate">
+                {user?.fullName ?? user?.emailAddresses?.[0]?.emailAddress ?? "User"}
+              </p>
+              <p className="text-xs text-muted-foreground truncate">
+                {user?.emailAddresses?.[0]?.emailAddress}
+              </p>
+            </div>
+          </div>
+          <button
+            onClick={() => signOut({ redirectUrl: "/" })}
+            className="flex w-full items-center gap-2 px-3 py-2 rounded-md text-sm text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground transition-colors"
+          >
+            <LogOut className="h-4 w-4" />
+            Sign out
+          </button>
+        </div>
       </aside>
 
       {/* Main Content */}

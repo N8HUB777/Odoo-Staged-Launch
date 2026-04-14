@@ -5,10 +5,12 @@ import locationsRouter from "./locations";
 import tasksRouter from "./tasks";
 import teamRouter from "./team";
 import dashboardRouter from "./dashboard";
+import { requireAuth } from "../middlewares/requireAuth";
 
 const router: IRouter = Router();
 
 router.use(healthRouter);
+router.use(requireAuth);
 router.use(phasesRouter);
 router.use(locationsRouter);
 router.use(tasksRouter);
