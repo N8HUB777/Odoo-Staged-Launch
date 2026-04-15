@@ -1,5 +1,6 @@
 import { Router, type IRouter } from "express";
 import healthRouter from "./health";
+import meRouter from "./me";
 import phasesRouter from "./phases";
 import locationsRouter from "./locations";
 import tasksRouter from "./tasks";
@@ -11,6 +12,7 @@ const router: IRouter = Router();
 
 router.use(healthRouter);
 router.use(requireAuth);
+router.use(meRouter);
 router.use(phasesRouter);
 router.use(locationsRouter);
 router.use(tasksRouter);

@@ -12,6 +12,7 @@ import { Plus, Mail, Edit2, Trash2 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
+import { useRole } from "@/hooks/use-role";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -20,6 +21,7 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function Team() {
   const { data: team, isLoading } = useListTeamMembers();
+  const { isAdmin } = useRole();
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
@@ -101,10 +103,12 @@ export default function Team() {
           <h1 className="text-3xl font-bold tracking-tight">Team Directory</h1>
           <p className="text-muted-foreground mt-2">Manage rollout team members and their roles.</p>
         </div>
-        <Button className="gap-2" onClick={() => handleOpenDialog()}>
-          <Plus className="h-4 w-4" />
-          Add Member
-        </Button>
+        {isAdmin && (
+          <Button className="gap-2" onClick={() => handleOpenDialog()}>
+            <Plus className="h-4 w-4" />
+            Add Member
+          </Button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -137,9 +141,11 @@ export default function Team() {
                   <Button variant="ghost" size="sm" className="h-8 text-muted-foreground hover:text-foreground" onClick={() => handleOpenDialog(member)}>
                     <Edit2 className="h-4 w-4 mr-2" /> Edit
                   </Button>
-                  <Button variant="ghost" size="sm" className="h-8 text-destructive hover:text-destructive hover:bg-destructive/10" onClick={() => handleDelete(member.id)}>
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
+                  {isAdmin && (
+                    <Button variant="ghost" size="sm" className="h-8 text-destructive hover:text-destructive hover:bg-destructive/10" onClick={() => handleDelete(member.id)}>
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  )}
                 </div>
               </CardContent>
             </Card>
@@ -150,7 +156,7 @@ export default function Team() {
             <Mail className="h-10 w-10 text-slate-400 mx-auto mb-4" />
             <h3 className="text-lg font-medium">No team members found</h3>
             <p className="text-muted-foreground mt-2 mb-4">Add team members to assign them to tasks.</p>
-            <Button onClick={() => handleOpenDialog()}>Add Member</Button>
+            {isAdmin && <Button onClick={() => handleOpenDialog()}>Add Member</Button>}
           </div>
         )}
       </div>

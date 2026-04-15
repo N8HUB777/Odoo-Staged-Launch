@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { 
   useListPhases, 
   useCreatePhase, 
@@ -20,9 +20,11 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { CreatePhaseBodyStatus, UpdatePhaseBodyStatus } from "@workspace/api-zod/src/generated/types";
+import { useRole } from "@/hooks/use-role";
 
 export default function Phases() {
   const { data: phases, isLoading } = useListPhases();
+  const { isAdmin } = useRole();
   const queryClient = useQueryClient();
   const { toast } = useToast();
   
@@ -116,10 +118,12 @@ export default function Phases() {
           <h1 className="text-3xl font-bold tracking-tight">Phases</h1>
           <p className="text-muted-foreground mt-2">Manage deployment phases for the rollout.</p>
         </div>
-        <Button className="gap-2" onClick={() => handleOpenDialog()}>
-          <Plus className="h-4 w-4" />
-          New Phase
-        </Button>
+        {isAdmin && (
+          <Button className="gap-2" onClick={() => handleOpenDialog()}>
+            <Plus className="h-4 w-4" />
+            New Phase
+          </Button>
+        )}
       </div>
 
       <div className="grid grid-cols-1 gap-4">
@@ -152,9 +156,11 @@ export default function Phases() {
                   <Button variant="outline" size="sm" onClick={() => handleOpenDialog(phase)}>
                     <Edit2 className="h-4 w-4 mr-2" /> Edit
                   </Button>
-                  <Button variant="outline" size="sm" className="text-destructive hover:bg-destructive/10" onClick={() => handleDelete(phase.id)}>
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
+                  {isAdmin && (
+                    <Button variant="outline" size="sm" className="text-destructive hover:bg-destructive/10" onClick={() => handleDelete(phase.id)}>
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  )}
                 </div>
               </CardContent>
             </Card>
@@ -165,7 +171,7 @@ export default function Phases() {
             <Layers className="h-10 w-10 text-slate-400 mx-auto mb-4" />
             <h3 className="text-lg font-medium">No phases found</h3>
             <p className="text-muted-foreground mt-2 mb-6">Create a phase to start organizing the rollout.</p>
-            <Button onClick={() => handleOpenDialog()}>Create Phase</Button>
+            {isAdmin && <Button onClick={() => handleOpenDialog()}>Create Phase</Button>}
           </div>
         )}
       </div>

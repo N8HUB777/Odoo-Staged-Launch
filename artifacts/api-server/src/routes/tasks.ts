@@ -12,6 +12,7 @@ import {
   ListTasksResponse,
   ListTasksQueryParams,
 } from "@workspace/api-zod";
+import { requireAdmin } from "../middlewares/requireAdmin";
 
 const router: IRouter = Router();
 
@@ -45,7 +46,7 @@ router.get("/tasks", async (req, res): Promise<void> => {
   res.json(ListTasksResponse.parse(tasks));
 });
 
-router.post("/tasks", async (req, res): Promise<void> => {
+router.post("/tasks", requireAdmin, async (req, res): Promise<void> => {
   const parsed = CreateTaskBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
@@ -124,7 +125,7 @@ router.patch("/tasks/:id", async (req, res): Promise<void> => {
   res.json(UpdateTaskResponse.parse(task));
 });
 
-router.delete("/tasks/:id", async (req, res): Promise<void> => {
+router.delete("/tasks/:id", requireAdmin, async (req, res): Promise<void> => {
   const params = DeleteTaskParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });

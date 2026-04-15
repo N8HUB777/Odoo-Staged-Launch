@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useState } from "react";
 import { ListTasksStatus } from "@workspace/api-zod/src/generated/types";
+import { useRole } from "@/hooks/use-role";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
@@ -26,6 +27,7 @@ import { Textarea } from "@/components/ui/textarea";
 export default function Tasks() {
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [phaseFilter, setPhaseFilter] = useState<string>("all");
+  const { isAdmin } = useRole();
 
   const queryClient = useQueryClient();
   const { toast } = useToast();
@@ -141,10 +143,12 @@ export default function Tasks() {
           <h1 className="text-3xl font-bold tracking-tight">Tasks</h1>
           <p className="text-muted-foreground mt-2">Checklist and assignments for rollout.</p>
         </div>
-        <Button className="gap-2" onClick={() => handleOpenDialog()}>
-          <Plus className="h-4 w-4" />
-          Add Task
-        </Button>
+        {isAdmin && (
+          <Button className="gap-2" onClick={() => handleOpenDialog()}>
+            <Plus className="h-4 w-4" />
+            Add Task
+          </Button>
+        )}
       </div>
 
       <div className="flex flex-col md:flex-row gap-4 items-end md:items-center bg-card p-4 rounded-lg border shadow-sm">
@@ -239,9 +243,11 @@ export default function Tasks() {
                       <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleOpenDialog(task)}>
                         <Edit2 className="h-4 w-4 text-muted-foreground" />
                       </Button>
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10" onClick={() => handleDelete(task.id)}>
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
+                      {isAdmin && (
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10" onClick={() => handleDelete(task.id)}>
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -252,7 +258,7 @@ export default function Tasks() {
             <div className="text-center py-12">
               <h3 className="text-lg font-medium text-foreground">No tasks found</h3>
               <p className="text-muted-foreground mt-1 mb-4">Try adjusting your filters or add a new task.</p>
-              <Button onClick={() => handleOpenDialog()}>Add Task</Button>
+              {isAdmin && <Button onClick={() => handleOpenDialog()}>Add Task</Button>}
             </div>
           )}
         </div>

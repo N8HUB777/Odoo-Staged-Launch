@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useState } from "react";
 import { ListLocationsStatus } from "@workspace/api-zod/src/generated/types";
+import { useRole } from "@/hooks/use-role";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
@@ -25,6 +26,7 @@ import { Textarea } from "@/components/ui/textarea";
 export default function Locations() {
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [phaseFilter, setPhaseFilter] = useState<string>("all");
+  const { isAdmin } = useRole();
 
   const queryClient = useQueryClient();
   const { toast } = useToast();
@@ -134,10 +136,12 @@ export default function Locations() {
           <h1 className="text-3xl font-bold tracking-tight">Locations</h1>
           <p className="text-muted-foreground mt-2">Manage stores and their deployment status.</p>
         </div>
-        <Button className="gap-2" onClick={() => handleOpenDialog()}>
-          <Plus className="h-4 w-4" />
-          Add Location
-        </Button>
+        {isAdmin && (
+          <Button className="gap-2" onClick={() => handleOpenDialog()}>
+            <Plus className="h-4 w-4" />
+            Add Location
+          </Button>
+        )}
       </div>
 
       <div className="flex flex-col md:flex-row gap-4 items-end md:items-center bg-card p-4 rounded-lg border shadow-sm">
@@ -206,9 +210,11 @@ export default function Locations() {
                     <Button variant="outline" size="sm" onClick={() => handleOpenDialog(location)}>
                       <Edit2 className="h-4 w-4 mr-2" /> Edit
                     </Button>
-                    <Button variant="outline" size="sm" className="text-destructive hover:bg-destructive/10" onClick={() => handleDelete(location.id)}>
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
+                    {isAdmin && (
+                      <Button variant="outline" size="sm" className="text-destructive hover:bg-destructive/10" onClick={() => handleDelete(location.id)}>
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    )}
                   </div>
                 </CardContent>
               </Card>
@@ -220,7 +226,7 @@ export default function Locations() {
             <MapPin className="h-10 w-10 text-slate-400 mx-auto mb-4" />
             <h3 className="text-lg font-medium">No locations found</h3>
             <p className="text-muted-foreground mt-2 mb-4">Try adjusting your filters or add a new location.</p>
-            <Button onClick={() => handleOpenDialog()}>Add Location</Button>
+            {isAdmin && <Button onClick={() => handleOpenDialog()}>Add Location</Button>}
           </div>
         )}
       </div>

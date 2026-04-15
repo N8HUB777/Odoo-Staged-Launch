@@ -11,6 +11,7 @@ import {
   DeletePhaseParams,
   ListPhasesResponse,
 } from "@workspace/api-zod";
+import { requireAdmin } from "../middlewares/requireAdmin";
 
 const router: IRouter = Router();
 
@@ -22,7 +23,7 @@ router.get("/phases", async (_req, res): Promise<void> => {
   res.json(ListPhasesResponse.parse(phases));
 });
 
-router.post("/phases", async (req, res): Promise<void> => {
+router.post("/phases", requireAdmin, async (req, res): Promise<void> => {
   const parsed = CreatePhaseBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
@@ -80,7 +81,7 @@ router.patch("/phases/:id", async (req, res): Promise<void> => {
   res.json(UpdatePhaseResponse.parse(phase));
 });
 
-router.delete("/phases/:id", async (req, res): Promise<void> => {
+router.delete("/phases/:id", requireAdmin, async (req, res): Promise<void> => {
   const params = DeletePhaseParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });

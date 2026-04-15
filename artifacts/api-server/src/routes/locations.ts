@@ -12,6 +12,7 @@ import {
   ListLocationsResponse,
   ListLocationsQueryParams,
 } from "@workspace/api-zod";
+import { requireAdmin } from "../middlewares/requireAdmin";
 
 const router: IRouter = Router();
 
@@ -39,7 +40,7 @@ router.get("/locations", async (req, res): Promise<void> => {
   res.json(ListLocationsResponse.parse(locations));
 });
 
-router.post("/locations", async (req, res): Promise<void> => {
+router.post("/locations", requireAdmin, async (req, res): Promise<void> => {
   const parsed = CreateLocationBody.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: parsed.error.message });
@@ -97,7 +98,7 @@ router.patch("/locations/:id", async (req, res): Promise<void> => {
   res.json(UpdateLocationResponse.parse(location));
 });
 
-router.delete("/locations/:id", async (req, res): Promise<void> => {
+router.delete("/locations/:id", requireAdmin, async (req, res): Promise<void> => {
   const params = DeleteLocationParams.safeParse(req.params);
   if (!params.success) {
     res.status(400).json({ error: params.error.message });
