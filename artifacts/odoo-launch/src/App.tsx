@@ -11,6 +11,9 @@ import Phases from "@/pages/phases";
 import Locations from "@/pages/locations";
 import Tasks from "@/pages/tasks";
 import Team from "@/pages/team";
+import DataImports from "@/pages/data-imports";
+import WorkflowTests from "@/pages/workflow-tests";
+import Notes from "@/pages/notes";
 import { queryClient } from "@/lib/queryClient";
 import { AccessGate } from "@/components/access-gate";
 
@@ -122,6 +125,9 @@ function ClerkProviderWithRoutes() {
             <Route path="/locations" component={() => <GuardedRoute component={Locations} />} />
             <Route path="/tasks" component={() => <GuardedRoute component={Tasks} />} />
             <Route path="/team" component={() => <GuardedRoute component={Team} />} />
+            <Route path="/imports" component={() => <GuardedRoute component={DataImports} />} />
+            <Route path="/workflow-tests" component={() => <GuardedRoute component={WorkflowTests} />} />
+            <Route path="/notes" component={() => <GuardedRoute component={Notes} />} />
             <Route component={NotFound} />
           </Switch>
           <Toaster />

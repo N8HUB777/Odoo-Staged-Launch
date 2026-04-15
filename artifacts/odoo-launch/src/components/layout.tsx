@@ -7,7 +7,10 @@ import {
   CheckSquare, 
   Users,
   Rocket,
-  LogOut
+  LogOut,
+  Upload,
+  FlaskConical,
+  StickyNote
 } from "lucide-react";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -21,6 +24,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     { href: "/locations", label: "Locations", icon: MapPin },
     { href: "/tasks", label: "Tasks", icon: CheckSquare },
     { href: "/team", label: "Team", icon: Users },
+    { href: "/imports", label: "Data Imports", icon: Upload },
+    { href: "/workflow-tests", label: "Workflow Tests", icon: FlaskConical },
+    { href: "/notes", label: "Notes", icon: StickyNote },
   ];
 
   return (
