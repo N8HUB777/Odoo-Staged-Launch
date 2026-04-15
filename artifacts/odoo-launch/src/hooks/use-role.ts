@@ -1,24 +1,33 @@
 import { useQuery } from "@tanstack/react-query";
 
 type Role = "admin" | "editor";
+type Status = "pending" | "approved" | "denied";
 
-async function fetchRole(): Promise<Role> {
+interface RoleResponse {
+  role: Role;
+  status: Status;
+}
+
+async function fetchRole(): Promise<RoleResponse> {
   const res = await fetch("/api/me/role", { credentials: "include" });
-  if (!res.ok) return "editor";
-  const data = await res.json();
-  return data.role as Role;
+  if (!res.ok) return { role: "editor", status: "pending" };
+  return res.json();
 }
 
 export function useRole() {
-  const { data: role, isLoading } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["me", "role"],
     queryFn: fetchRole,
     staleTime: 5 * 60 * 1000,
   });
 
   return {
-    role: role ?? "editor",
-    isAdmin: role === "admin",
+    role: data?.role ?? "editor",
+    status: data?.status ?? "pending",
+    isAdmin: data?.role === "admin",
+    isApproved: data?.status === "approved",
+    isPending: data?.status === "pending",
+    isDenied: data?.status === "denied",
     isLoading,
   };
 }

@@ -1,0 +1,51 @@
+import { Router, type IRouter } from "express";
+import { eq, ne } from "drizzle-orm";
+import { db, userRolesTable } from "@workspace/db";
+import { requireAdmin } from "../middlewares/requireAdmin";
+
+const router: IRouter = Router();
+
+router.use(requireAdmin);
+
+router.get("/admin/users", async (_req, res): Promise<void> => {
+  const users = await db
+    .select()
+    .from(userRolesTable)
+    .where(ne(userRolesTable.role, "admin"))
+    .orderBy(userRolesTable.createdAt);
+  res.json(users);
+});
+
+router.patch("/admin/users/:clerkUserId/approve", async (req, res): Promise<void> => {
+  const { clerkUserId } = req.params;
+  const [user] = await db
+    .update(userRolesTable)
+    .set({ status: "approved" })
+    .where(eq(userRolesTable.clerkUserId, clerkUserId))
+    .returning();
+  if (!user) { res.status(404).json({ error: "User not found" }); return; }
+  res.json(user);
+});
+
+router.patch("/admin/users/:clerkUserId/deny", async (req, res): Promise<void> => {
+  const { clerkUserId } = req.params;
+  const [user] = await db
+    .update(userRolesTable)
+    .set({ status: "denied" })
+    .where(eq(userRolesTable.clerkUserId, clerkUserId))
+    .returning();
+  if (!user) { res.status(404).json({ error: "User not found" }); return; }
+  res.json(user);
+});
+
+router.delete("/admin/users/:clerkUserId", async (req, res): Promise<void> => {
+  const { clerkUserId } = req.params;
+  const [user] = await db
+    .delete(userRolesTable)
+    .where(eq(userRolesTable.clerkUserId, clerkUserId))
+    .returning();
+  if (!user) { res.status(404).json({ error: "User not found" }); return; }
+  res.sendStatus(204);
+});
+
+export default router;

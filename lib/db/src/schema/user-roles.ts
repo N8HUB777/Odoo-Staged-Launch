@@ -7,6 +7,7 @@ export const userRolesTable = pgTable("user_roles", {
   clerkUserId: text("clerk_user_id").notNull().unique(),
   email: text("email").notNull(),
   role: text("role", { enum: ["admin", "editor"] }).notNull().default("editor"),
+  status: text("status", { enum: ["pending", "approved", "denied"] }).notNull().default("pending"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 

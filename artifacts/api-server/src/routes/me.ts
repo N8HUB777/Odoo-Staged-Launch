@@ -20,7 +20,7 @@ router.get("/me/role", async (req, res): Promise<void> => {
     .where(eq(userRolesTable.clerkUserId, userId));
 
   if (existing) {
-    res.json({ role: existing.role });
+    res.json({ role: existing.role, status: existing.status });
     return;
   }
 
@@ -35,18 +35,20 @@ router.get("/me/role", async (req, res): Promise<void> => {
   }
 
   const adminEmail = process.env.ADMIN_EMAIL?.toLowerCase().trim();
-  const role =
-    adminEmail && userEmail && userEmail.toLowerCase().trim() === adminEmail
-      ? "admin"
-      : "editor";
+  const isAdmin =
+    adminEmail && userEmail && userEmail.toLowerCase().trim() === adminEmail;
+
+  const role = isAdmin ? "admin" : "editor";
+  const status = isAdmin ? "approved" : "pending";
 
   await db.insert(userRolesTable).values({
     clerkUserId: userId,
     email: userEmail,
     role,
+    status,
   });
 
-  res.json({ role });
+  res.json({ role, status });
 });
 
 export default router;

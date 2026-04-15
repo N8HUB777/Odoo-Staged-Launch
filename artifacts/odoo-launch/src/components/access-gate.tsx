@@ -1,0 +1,69 @@
+import { useSignOut } from "@/hooks/use-sign-out";
+import { useRole } from "@/hooks/use-role";
+import { Clock, ShieldX, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+function PendingScreen({ onSignOut }: { onSignOut: () => void }) {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-muted/30 px-4">
+      <div className="bg-white rounded-2xl shadow-lg p-10 max-w-md w-full text-center space-y-5 border">
+        <div className="flex justify-center">
+          <div className="h-16 w-16 rounded-full bg-amber-100 flex items-center justify-center">
+            <Clock className="h-8 w-8 text-amber-500" />
+          </div>
+        </div>
+        <h1 className="text-2xl font-bold text-foreground">Awaiting Approval</h1>
+        <p className="text-muted-foreground text-sm leading-relaxed">
+          Your account has been created and is pending admin review. You'll be
+          notified once access is granted.
+        </p>
+        <p className="text-xs text-muted-foreground">
+          If you need urgent access, contact your administrator.
+        </p>
+        <Button variant="outline" className="w-full" onClick={onSignOut}>
+          Sign Out
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function DeniedScreen({ onSignOut }: { onSignOut: () => void }) {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-muted/30 px-4">
+      <div className="bg-white rounded-2xl shadow-lg p-10 max-w-md w-full text-center space-y-5 border">
+        <div className="flex justify-center">
+          <div className="h-16 w-16 rounded-full bg-red-100 flex items-center justify-center">
+            <ShieldX className="h-8 w-8 text-red-500" />
+          </div>
+        </div>
+        <h1 className="text-2xl font-bold text-foreground">Access Denied</h1>
+        <p className="text-muted-foreground text-sm leading-relaxed">
+          Your request for access has been denied. Please contact your
+          administrator if you believe this is an error.
+        </p>
+        <Button variant="outline" className="w-full" onClick={onSignOut}>
+          Sign Out
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+export function AccessGate({ children }: { children: React.ReactNode }) {
+  const { status, isLoading } = useRole();
+  const signOut = useSignOut();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (status === "pending") return <PendingScreen onSignOut={signOut} />;
+  if (status === "denied") return <DeniedScreen onSignOut={signOut} />;
+
+  return <>{children}</>;
+}

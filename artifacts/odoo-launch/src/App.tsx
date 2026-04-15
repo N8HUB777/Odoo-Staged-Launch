@@ -12,6 +12,7 @@ import Locations from "@/pages/locations";
 import Tasks from "@/pages/tasks";
 import Team from "@/pages/team";
 import { queryClient } from "@/lib/queryClient";
+import { AccessGate } from "@/components/access-gate";
 
 const clerkPubKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 const clerkProxyUrl = import.meta.env.VITE_CLERK_PROXY_URL;
@@ -51,9 +52,11 @@ function GuardedRoute({ component: Component }: { component: React.ComponentType
   return (
     <>
       <Show when="signed-in">
-        <Layout>
-          <Component />
-        </Layout>
+        <AccessGate>
+          <Layout>
+            <Component />
+          </Layout>
+        </AccessGate>
       </Show>
       <Show when="signed-out">
         <Redirect to="/sign-in" />
