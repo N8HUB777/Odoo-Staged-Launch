@@ -18,6 +18,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useState } from "react";
 import { ListLocationsStatus } from "@workspace/api-zod/src/generated/types";
 import { useRole } from "@/hooks/use-role";
+import { EntityNotes } from "@/components/entity-notes";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
@@ -207,6 +208,7 @@ export default function Locations() {
                   </div>
                   
                   <div className="mt-6 pt-4 border-t flex justify-end gap-2">
+                    <EntityNotes entityType="location" entityId={location.id} entityLabel={location.name} />
                     <Button variant="outline" size="sm" onClick={() => handleOpenDialog(location)}>
                       <Edit2 className="h-4 w-4 mr-2" /> Edit
                     </Button>

@@ -21,6 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import { CreatePhaseBodyStatus, UpdatePhaseBodyStatus } from "@workspace/api-zod/src/generated/types";
 import { useRole } from "@/hooks/use-role";
+import { EntityNotes } from "@/components/entity-notes";
 
 export default function Phases() {
   const { data: phases, isLoading } = useListPhases();
@@ -153,6 +154,7 @@ export default function Phases() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
+                  <EntityNotes entityType="phase" entityId={phase.id} entityLabel={phase.name} />
                   {isAdmin && (
                     <>
                       <Button variant="outline" size="sm" onClick={() => handleOpenDialog(phase)}>

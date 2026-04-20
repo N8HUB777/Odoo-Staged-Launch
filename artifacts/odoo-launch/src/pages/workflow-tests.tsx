@@ -10,6 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Plus, FlaskConical, Edit2, Trash2, CheckCircle2, XCircle, Clock, AlertTriangle } from "lucide-react";
+import { EntityNotes } from "@/components/entity-notes";
 
 interface WorkflowTest {
   id: number;
@@ -172,11 +173,14 @@ export default function WorkflowTests() {
                 <div className="col-span-2 text-sm text-muted-foreground">{CATEGORY_LABELS[test.category]}</div>
                 <div className="col-span-2 text-sm text-muted-foreground">{test.tester || <span className="italic">—</span>}</div>
                 <div className="col-span-1"><StatusBadge status={test.status} /></div>
-                <div className="col-span-2 flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <Button variant="ghost" size="sm" className="h-7 text-green-700 hover:bg-green-50 px-2" onClick={() => markStatus.mutate({ id: test.id, status: "pass" })}>✓ Pass</Button>
-                  <Button variant="ghost" size="sm" className="h-7 text-red-700 hover:bg-red-50 px-2" onClick={() => markStatus.mutate({ id: test.id, status: "fail" })}>✗ Fail</Button>
-                  <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => openDialog(test)}><Edit2 className="h-3.5 w-3.5 text-muted-foreground" /></Button>
-                  {isAdmin && <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:bg-destructive/10" onClick={() => confirm("Delete this test?") && remove.mutate(test.id)}><Trash2 className="h-3.5 w-3.5" /></Button>}
+                <div className="col-span-2 flex justify-end gap-1 items-center">
+                  <EntityNotes entityType="workflowTest" entityId={test.id} entityLabel={test.name} variant="icon" />
+                  <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <Button variant="ghost" size="sm" className="h-7 text-green-700 hover:bg-green-50 px-2" onClick={() => markStatus.mutate({ id: test.id, status: "pass" })}>✓ Pass</Button>
+                    <Button variant="ghost" size="sm" className="h-7 text-red-700 hover:bg-red-50 px-2" onClick={() => markStatus.mutate({ id: test.id, status: "fail" })}>✗ Fail</Button>
+                    <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => openDialog(test)}><Edit2 className="h-3.5 w-3.5 text-muted-foreground" /></Button>
+                    {isAdmin && <Button variant="ghost" size="icon" className="h-7 w-7 text-destructive hover:bg-destructive/10" onClick={() => confirm("Delete this test?") && remove.mutate(test.id)}><Trash2 className="h-3.5 w-3.5" /></Button>}
+                  </div>
                 </div>
               </div>
             ))}

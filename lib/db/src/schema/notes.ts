@@ -8,6 +8,9 @@ export const notesTable = pgTable("notes", {
   content: text("content").notNull().default(""),
   author: text("author"),
   phaseId: integer("phase_id"),
+  locationId: integer("location_id"),
+  taskId: integer("task_id"),
+  workflowTestId: integer("workflow_test_id"),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });

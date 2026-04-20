@@ -19,6 +19,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useState } from "react";
 import { ListTasksStatus } from "@workspace/api-zod/src/generated/types";
 import { useRole } from "@/hooks/use-role";
+import { EntityNotes } from "@/components/entity-notes";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { useQueryClient } from "@tanstack/react-query";
 import { useToast } from "@/hooks/use-toast";
@@ -239,15 +240,18 @@ export default function Tasks() {
                   </div>
                   <div className="col-span-2 text-sm text-muted-foreground flex justify-between items-center">
                     <span>{formatDate(task.dueDate)}</span>
-                    <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleOpenDialog(task)}>
-                        <Edit2 className="h-4 w-4 text-muted-foreground" />
-                      </Button>
-                      {isAdmin && (
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10" onClick={() => handleDelete(task.id)}>
-                          <Trash2 className="h-4 w-4" />
+                    <div className="flex items-center gap-1">
+                      <EntityNotes entityType="task" entityId={task.id} entityLabel={task.title} variant="icon" />
+                      <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleOpenDialog(task)}>
+                          <Edit2 className="h-4 w-4 text-muted-foreground" />
                         </Button>
-                      )}
+                        {isAdmin && (
+                          <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10" onClick={() => handleDelete(task.id)}>
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>

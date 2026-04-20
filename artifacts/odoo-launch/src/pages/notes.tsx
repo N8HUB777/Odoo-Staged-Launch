@@ -17,6 +17,9 @@ interface Note {
   content: string;
   author: string | null;
   phaseId: number | null;
+  locationId: number | null;
+  taskId: number | null;
+  workflowTestId: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -77,11 +80,9 @@ export default function Notes() {
           <h1 className="text-3xl font-bold tracking-tight">Notes</h1>
           <p className="text-muted-foreground mt-2">Shared notes and documentation for the rollout team.</p>
         </div>
-        {isAdmin && (
-          <Button className="gap-2" onClick={() => setIsCreateOpen(true)}>
-            <Plus className="h-4 w-4" /> New Note
-          </Button>
-        )}
+        <Button className="gap-2" onClick={() => setIsCreateOpen(true)}>
+          <Plus className="h-4 w-4" /> New Note
+        </Button>
       </div>
 
       {isLoading ? (
@@ -91,7 +92,7 @@ export default function Notes() {
           <StickyNote className="h-10 w-10 text-slate-400 mx-auto mb-4" />
           <h3 className="text-lg font-medium">No notes yet</h3>
           <p className="text-muted-foreground mt-2 mb-6">Create shared notes for your rollout team.</p>
-          {isAdmin && <Button onClick={() => setIsCreateOpen(true)}>Create Note</Button>}
+          <Button onClick={() => setIsCreateOpen(true)}>Create Note</Button>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -129,6 +130,14 @@ export default function Notes() {
                   <p className="text-sm text-foreground whitespace-pre-wrap flex-1 min-h-[80px]">
                     {note.content || <span className="text-muted-foreground italic">No content yet — click the pencil to edit.</span>}
                   </p>
+                )}
+                {(note.phaseId || note.locationId || note.taskId || note.workflowTestId) && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {note.phaseId && <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Phase #{note.phaseId}</span>}
+                    {note.locationId && <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-green-50 text-green-700 border border-green-200">Location #{note.locationId}</span>}
+                    {note.taskId && <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Task #{note.taskId}</span>}
+                    {note.workflowTestId && <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200">Test #{note.workflowTestId}</span>}
+                  </div>
                 )}
                 <div className="flex items-center justify-between text-xs text-muted-foreground pt-2 border-t">
                   <span>{note.author ? `By ${note.author}` : "No author"}</span>
