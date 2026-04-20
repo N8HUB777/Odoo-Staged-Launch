@@ -1,6 +1,6 @@
 import { useSignOut } from "@/hooks/use-sign-out";
 import { useRole, useRefetchRole } from "@/hooks/use-role";
-import { Clock, ShieldX, Loader2, WifiOff } from "lucide-react";
+import { Clock, ShieldX, Loader2, WifiOff, KeyRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 function PendingScreen({ onSignOut }: { onSignOut: () => void }) {
@@ -74,10 +74,33 @@ function ErrorScreen({ onRetry, onSignOut }: { onRetry: () => void; onSignOut: (
   );
 }
 
+function SessionExpiredScreen({ onSignOut }: { onSignOut: () => void }) {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-muted/30 px-4">
+      <div className="bg-white rounded-2xl shadow-lg p-10 max-w-md w-full text-center space-y-5 border">
+        <div className="flex justify-center">
+          <div className="h-16 w-16 rounded-full bg-blue-100 flex items-center justify-center">
+            <KeyRound className="h-8 w-8 text-blue-500" />
+          </div>
+        </div>
+        <h1 className="text-2xl font-bold text-foreground">Session Expired</h1>
+        <p className="text-muted-foreground text-sm leading-relaxed">
+          Your sign-in session is no longer valid. Please sign out and sign back in to continue.
+        </p>
+        <Button className="w-full" onClick={onSignOut}>
+          Sign Out & Sign Back In
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 export function AccessGate({ children }: { children: React.ReactNode }) {
-  const { status, isLoading, isError } = useRole();
+  const { status, isLoading, isError, isAuthExpired } = useRole();
   const signOut = useSignOut();
   const refetch = useRefetchRole();
+
+  if (isAuthExpired) return <SessionExpiredScreen onSignOut={signOut} />;
 
   if (isLoading) {
     return (

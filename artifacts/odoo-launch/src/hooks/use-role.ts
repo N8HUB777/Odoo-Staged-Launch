@@ -23,16 +23,16 @@ async function fetchRole(): Promise<RoleResponse> {
 }
 
 export function useRole() {
-  const { data, isLoading, isError, error } = useQuery({
+  const { data, isLoading, isError, error, failureCount } = useQuery({
     queryKey: ["me", "role"],
     queryFn: fetchRole,
     staleTime: 15 * 1000,
     retry: (failureCount, err) => {
-      if (err instanceof AuthNotReadyError) return failureCount < 10;
+      if (err instanceof AuthNotReadyError) return failureCount < 4;
       return failureCount < 2;
     },
     retryDelay: (attempt, err) => {
-      if (err instanceof AuthNotReadyError) return Math.min(1000 * (attempt + 1), 5000);
+      if (err instanceof AuthNotReadyError) return Math.min(1000 * (attempt + 1), 3000);
       return Math.min(1000 * 2 ** attempt, 10000);
     },
     refetchInterval: (query) => {
@@ -42,8 +42,15 @@ export function useRole() {
     refetchOnWindowFocus: true,
   });
 
-  const isAuthWaiting = isError && error instanceof AuthNotReadyError;
+  const isAuthError = isError && error instanceof AuthNotReadyError;
   const isRealError = isError && !(error instanceof AuthNotReadyError);
+
+  // Brief auth waits show a spinner. Persistent auth failures (no cached data
+  // and we've exhausted auth retries) mean the user's Clerk session is broken
+  // and they need to re-sign-in.
+  const hasCachedData = !!data;
+  const isAuthExpired = isAuthError && !hasCachedData && failureCount >= 4;
+  const isAuthWaiting = isAuthError && !isAuthExpired;
 
   return {
     role: data?.role ?? "editor",
@@ -54,6 +61,7 @@ export function useRole() {
     isDenied: data?.status === "denied",
     isLoading: isLoading || isAuthWaiting,
     isError: isRealError,
+    isAuthExpired,
   };
 }
 
