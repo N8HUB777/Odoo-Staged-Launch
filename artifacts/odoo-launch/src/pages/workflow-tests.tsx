@@ -108,11 +108,9 @@ export default function WorkflowTests() {
           <h1 className="text-3xl font-bold tracking-tight">Workflow Tests</h1>
           <p className="text-muted-foreground mt-2">Track and record POS workflow test results.</p>
         </div>
-        {isAdmin && (
-          <Button className="gap-2" onClick={() => openDialog()}>
-            <Plus className="h-4 w-4" /> Add Test
-          </Button>
-        )}
+        <Button className="gap-2" onClick={() => openDialog()}>
+          <Plus className="h-4 w-4" /> Add Test
+        </Button>
       </div>
 
       {/* Summary bar */}
@@ -153,7 +151,7 @@ export default function WorkflowTests() {
           <FlaskConical className="h-10 w-10 text-slate-400 mx-auto mb-4" />
           <h3 className="text-lg font-medium">No tests found</h3>
           <p className="text-muted-foreground mt-2 mb-6">Add test cases to track POS workflow validation.</p>
-          {isAdmin && <Button onClick={() => openDialog()}>Add Test</Button>}
+          <Button onClick={() => openDialog()}>Add Test</Button>
         </div>
       ) : (
         <div className="bg-card border rounded-lg shadow-sm overflow-hidden">

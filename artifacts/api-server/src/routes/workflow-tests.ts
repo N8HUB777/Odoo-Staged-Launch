@@ -10,7 +10,7 @@ router.get("/workflow-tests", async (_req, res): Promise<void> => {
   res.json(rows);
 });
 
-router.post("/workflow-tests", requireAdmin, async (req, res): Promise<void> => {
+router.post("/workflow-tests", async (req, res): Promise<void> => {
   const { name, description, category, status, tester, notes, locationId, phaseId, testedAt } = req.body;
   if (!name) { res.status(400).json({ error: "name is required" }); return; }
   const [row] = await db.insert(workflowTestsTable).values({ name, description, category: category ?? "other", status: status ?? "pending", tester, notes, locationId, phaseId, testedAt }).returning();
