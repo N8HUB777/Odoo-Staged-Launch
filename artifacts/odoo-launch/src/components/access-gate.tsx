@@ -1,6 +1,6 @@
 import { useSignOut } from "@/hooks/use-sign-out";
-import { useRole } from "@/hooks/use-role";
-import { Clock, ShieldX, Loader2 } from "lucide-react";
+import { useRole, useRefetchRole } from "@/hooks/use-role";
+import { Clock, ShieldX, Loader2, WifiOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 function PendingScreen({ onSignOut }: { onSignOut: () => void }) {
@@ -18,7 +18,7 @@ function PendingScreen({ onSignOut }: { onSignOut: () => void }) {
           notified once access is granted.
         </p>
         <p className="text-xs text-muted-foreground">
-          If you need urgent access, contact your administrator.
+          This page checks automatically — you'll be let in as soon as an admin approves your account.
         </p>
         <Button variant="outline" className="w-full" onClick={onSignOut}>
           Sign Out
@@ -50,9 +50,34 @@ function DeniedScreen({ onSignOut }: { onSignOut: () => void }) {
   );
 }
 
+function ErrorScreen({ onRetry, onSignOut }: { onRetry: () => void; onSignOut: () => void }) {
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center bg-muted/30 px-4">
+      <div className="bg-white rounded-2xl shadow-lg p-10 max-w-md w-full text-center space-y-5 border">
+        <div className="flex justify-center">
+          <div className="h-16 w-16 rounded-full bg-slate-100 flex items-center justify-center">
+            <WifiOff className="h-8 w-8 text-slate-400" />
+          </div>
+        </div>
+        <h1 className="text-2xl font-bold text-foreground">Connection Error</h1>
+        <p className="text-muted-foreground text-sm leading-relaxed">
+          Could not reach the server. Please check your connection and try again.
+        </p>
+        <Button className="w-full" onClick={onRetry}>
+          Retry
+        </Button>
+        <Button variant="outline" className="w-full" onClick={onSignOut}>
+          Sign Out
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 export function AccessGate({ children }: { children: React.ReactNode }) {
-  const { status, isLoading } = useRole();
+  const { status, isLoading, isError } = useRole();
   const signOut = useSignOut();
+  const refetch = useRefetchRole();
 
   if (isLoading) {
     return (
@@ -62,6 +87,7 @@ export function AccessGate({ children }: { children: React.ReactNode }) {
     );
   }
 
+  if (isError) return <ErrorScreen onRetry={refetch} onSignOut={signOut} />;
   if (status === "pending") return <PendingScreen onSignOut={signOut} />;
   if (status === "denied") return <DeniedScreen onSignOut={signOut} />;
 
