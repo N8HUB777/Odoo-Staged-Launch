@@ -5,9 +5,7 @@ import { requireAdmin } from "../middlewares/requireAdmin";
 
 const router: IRouter = Router();
 
-router.use(requireAdmin);
-
-router.get("/admin/users", async (_req, res): Promise<void> => {
+router.get("/admin/users", requireAdmin, async (_req, res): Promise<void> => {
   const users = await db
     .select()
     .from(userRolesTable)
@@ -16,7 +14,7 @@ router.get("/admin/users", async (_req, res): Promise<void> => {
   res.json(users);
 });
 
-router.patch("/admin/users/:clerkUserId/approve", async (req, res): Promise<void> => {
+router.patch("/admin/users/:clerkUserId/approve", requireAdmin, async (req, res): Promise<void> => {
   const { clerkUserId } = req.params;
   const [user] = await db
     .update(userRolesTable)
@@ -27,7 +25,7 @@ router.patch("/admin/users/:clerkUserId/approve", async (req, res): Promise<void
   res.json(user);
 });
 
-router.patch("/admin/users/:clerkUserId/deny", async (req, res): Promise<void> => {
+router.patch("/admin/users/:clerkUserId/deny", requireAdmin, async (req, res): Promise<void> => {
   const { clerkUserId } = req.params;
   const [user] = await db
     .update(userRolesTable)
@@ -38,7 +36,7 @@ router.patch("/admin/users/:clerkUserId/deny", async (req, res): Promise<void> =
   res.json(user);
 });
 
-router.delete("/admin/users/:clerkUserId", async (req, res): Promise<void> => {
+router.delete("/admin/users/:clerkUserId", requireAdmin, async (req, res): Promise<void> => {
   const { clerkUserId } = req.params;
   const [user] = await db
     .update(userRolesTable)
