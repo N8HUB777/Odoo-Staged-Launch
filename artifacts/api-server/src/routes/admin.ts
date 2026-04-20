@@ -1,5 +1,5 @@
 import { Router, type IRouter } from "express";
-import { eq, ne } from "drizzle-orm";
+import { eq, ne, and } from "drizzle-orm";
 import { db, userRolesTable } from "@workspace/db";
 import { requireAdmin } from "../middlewares/requireAdmin";
 
@@ -11,7 +11,7 @@ router.get("/admin/users", async (_req, res): Promise<void> => {
   const users = await db
     .select()
     .from(userRolesTable)
-    .where(ne(userRolesTable.role, "admin"))
+    .where(and(ne(userRolesTable.role, "admin"), eq(userRolesTable.notificationDismissed, false)))
     .orderBy(userRolesTable.createdAt);
   res.json(users);
 });
@@ -41,7 +41,8 @@ router.patch("/admin/users/:clerkUserId/deny", async (req, res): Promise<void> =
 router.delete("/admin/users/:clerkUserId", async (req, res): Promise<void> => {
   const { clerkUserId } = req.params;
   const [user] = await db
-    .delete(userRolesTable)
+    .update(userRolesTable)
+    .set({ notificationDismissed: true })
     .where(eq(userRolesTable.clerkUserId, clerkUserId))
     .returning();
   if (!user) { res.status(404).json({ error: "User not found" }); return; }

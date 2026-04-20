@@ -75,7 +75,7 @@ export function UserManagement() {
     mutationFn: (clerkUserId: string) => deleteUser(clerkUserId),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["admin", "users"] });
-      toast({ title: "User removed." });
+      toast({ title: "Notification dismissed." });
     },
   });
 
@@ -110,10 +110,12 @@ export function UserManagement() {
               >
                 <div className="flex items-center gap-3 min-w-0 flex-1">
                   <div className="h-8 w-8 rounded-full bg-primary/10 text-primary flex items-center justify-center text-sm font-semibold shrink-0">
-                    {user.email.charAt(0).toUpperCase()}
+                    {user.email ? user.email.charAt(0).toUpperCase() : "?"}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-medium truncate">{user.email}</p>
+                    <p className="text-sm font-medium truncate">
+                      {user.email || <span className="text-muted-foreground italic">Email not yet synced — they must log in first</span>}
+                    </p>
                     <p className="text-xs text-muted-foreground capitalize">{user.role}</p>
                   </div>
                 </div>
@@ -166,12 +168,9 @@ export function UserManagement() {
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="h-7 w-7 p-0 text-destructive hover:bg-destructive/10"
-                    onClick={() => {
-                      if (confirm(`Remove ${user.email} entirely?`)) {
-                        deleteMutation.mutate(user.clerkUserId);
-                      }
-                    }}
+                    title="Dismiss notification"
+                    className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground hover:bg-muted"
+                    onClick={() => deleteMutation.mutate(user.clerkUserId)}
                     disabled={deleteMutation.isPending}
                   >
                     <Trash2 className="h-3.5 w-3.5" />

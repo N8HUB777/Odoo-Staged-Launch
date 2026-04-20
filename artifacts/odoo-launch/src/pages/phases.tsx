@@ -153,13 +153,15 @@ export default function Phases() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Button variant="outline" size="sm" onClick={() => handleOpenDialog(phase)}>
-                    <Edit2 className="h-4 w-4 mr-2" /> Edit
-                  </Button>
                   {isAdmin && (
-                    <Button variant="outline" size="sm" className="text-destructive hover:bg-destructive/10" onClick={() => handleDelete(phase.id)}>
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
+                    <>
+                      <Button variant="outline" size="sm" onClick={() => handleOpenDialog(phase)}>
+                        <Edit2 className="h-4 w-4 mr-2" /> Edit
+                      </Button>
+                      <Button variant="outline" size="sm" className="text-destructive hover:bg-destructive/10" onClick={() => handleDelete(phase.id)}>
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </>
                   )}
                 </div>
               </CardContent>

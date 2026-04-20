@@ -20,6 +20,18 @@ router.get("/me/role", async (req, res): Promise<void> => {
     .where(eq(userRolesTable.clerkUserId, userId));
 
   if (existing) {
+    if (!existing.email) {
+      try {
+        const client = await clerkClient();
+        const user = await client.users.getUser(userId);
+        const email =
+          user.emailAddresses.find((e) => e.id === user.primaryEmailAddressId)
+            ?.emailAddress ?? user.emailAddresses[0]?.emailAddress ?? "";
+        if (email) {
+          await db.update(userRolesTable).set({ email }).where(eq(userRolesTable.clerkUserId, userId));
+        }
+      } catch {}
+    }
     res.json({ role: existing.role, status: existing.status });
     return;
   }
